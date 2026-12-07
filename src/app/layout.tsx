@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
+import { GlobalProvider } from "@/components/Providers/GlobalProviders";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,13 +32,15 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <PageTransition>
-          <Header />
+        <GlobalProvider>
+          <PageTransition>
+            <Header />
 
-          {children}
+            {children}
 
-          <Footer />
-        </PageTransition>
+            <Footer />
+          </PageTransition>
+        </GlobalProvider>
       </body>
     </html>
   );

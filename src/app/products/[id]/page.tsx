@@ -124,9 +124,13 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
             <hr className="my-6 border-border" />
 
             <ProductPurchaseCard
+              productId={product[GetProductKeys.ID]}
               price={product[GetProductKeys.PRICE]}
               discount={product[GetProductKeys.DISCOUNT]}
               stock={product[GetProductKeys.STOCK]}
+              minimumOrderQuantity={
+                product[GetProductKeys.MINIMUM_ORDER_QUANTITY]
+              }
               shippingInformation={product[GetProductKeys.SHIPPING_INFORMATION]}
               warrantyInformation={product[GetProductKeys.WARRANTY_INFORMATION]}
               returnPolicy={product[GetProductKeys.RETURN_POLICY]}

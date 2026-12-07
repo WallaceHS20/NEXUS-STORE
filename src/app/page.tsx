@@ -47,7 +47,7 @@ export default function Home() {
                 href="/products"
                 className="rounded-full bg-lime-400 px-8 py-4 font-bold text-zinc-950 transition hover:-translate-y-1 hover:bg-lime-300"
               >
-                Conhecer produtos ↗
+                Conhecer produtos
               </Link>
 
               <a

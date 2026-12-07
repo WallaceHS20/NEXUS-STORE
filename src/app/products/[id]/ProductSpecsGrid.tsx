@@ -14,43 +14,36 @@ export function ProductSpecsGrid({
   dimensions,
   minimumOrderQuantity,
 }: ProductSpecsGridProps) {
-  const specs = [
-    {
-      label: "Peso",
-      value: `${weight} g`,
-    },
-    {
-      label: "Dimensões (L × A × P)",
-      value: `${dimensions[ProductDimensionsKeys.WIDTH]} × ${dimensions[ProductDimensionsKeys.HEIGHT]} × ${dimensions[ProductDimensionsKeys.DEPTH]} cm`,
-    },
-    {
-      label: "Quantidade mínima",
-      value: `${minimumOrderQuantity} ${minimumOrderQuantity === 1 ? "unidade" : "unidades"}`,
-    },
-  ];
-
   return (
-    <section
-      aria-label="Especificações do produto"
-      className="mt-4 rounded-2xl border border-border bg-surface p-5"
-    >
-      <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">
-        Especificações técnicas
-      </h2>
+    <div className="mt-4 grid grid-cols-3 gap-3 rounded-2xl border border-border bg-surface p-4 text-center">
+      <div>
+        <span className="block text-[11px] font-medium uppercase tracking-wider text-muted">
+          Peso
+        </span>
+        <span className="mt-0.5 block font-mono text-sm font-semibold text-foreground">
+          {weight}g
+        </span>
+      </div>
 
-      <dl className="mt-3 divide-y divide-border text-sm">
-        {specs.map((item) => (
-          <div
-            key={item.label}
-            className="flex flex-col gap-1 py-3 first:pt-1 last:pb-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-          >
-            <dt className="text-muted">{item.label}</dt>
-            <dd className="font-mono font-semibold text-foreground sm:text-right">
-              {item.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+      <div className="border-x border-border px-2">
+        <span className="block text-[11px] font-medium uppercase tracking-wider text-muted">
+          Dimensões (L×A×P)
+        </span>
+        <span className="mt-0.5 block font-mono text-sm font-semibold text-foreground">
+          {dimensions[ProductDimensionsKeys.WIDTH]} ×{" "}
+          {dimensions[ProductDimensionsKeys.HEIGHT]} ×{" "}
+          {dimensions[ProductDimensionsKeys.DEPTH]}
+        </span>
+      </div>
+
+      <div>
+        <span className="block text-[11px] font-medium uppercase tracking-wider text-muted">
+          Pedido mín.
+        </span>
+        <span className="mt-0.5 block font-mono text-sm font-semibold text-foreground">
+          {minimumOrderQuantity} un.
+        </span>
+      </div>
+    </div>
   );
 }

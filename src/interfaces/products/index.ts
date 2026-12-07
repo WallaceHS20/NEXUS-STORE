@@ -103,3 +103,21 @@ export interface ProductsResponse {
   [ProductsResponseKeys.SKIP]: number;
   [ProductsResponseKeys.TOTAL]: number;
 }
+
+export enum CartKey {
+  ID = "id",
+  ID_CART = "id_cart",
+  PRICE = "price",
+  UNITYS = "unitys",
+  IS_CONTABILIZE = "is_contabilize",
+}
+
+export interface IPaymentCart {
+  [CartKey.ID]: number;
+  [CartKey.ID_CART]: number;
+  [CartKey.PRICE]: number;
+  [CartKey.UNITYS]: number;
+  [CartKey.IS_CONTABILIZE]: boolean;
+}
+
+export type AddCartItemInput = Omit<IPaymentCart, CartKey.ID_CART>;
