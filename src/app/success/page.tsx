@@ -16,34 +16,6 @@ export default async function SuccessPage({
 
   return (
     <main className="min-h-screen bg-background text-foreground">
-      {/* HEADER */}
-      <header className="border-b border-border bg-surface/70">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-primary-foreground">
-              <span className="text-lg font-black">N</span>
-            </div>
-
-            <span className="text-lg font-black tracking-tight">
-              NEXUS<span className="text-primary">.</span>
-            </span>
-          </Link>
-
-          <div className="flex items-center gap-2 text-xs font-medium text-muted">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              className="h-4 w-4 text-primary"
-            >
-              <rect x="3" y="11" width="18" height="11" rx="2" />
-              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-            </svg>
-            Ambiente seguro
-          </div>
-        </div>
-      </header>
 
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
         {/* HERO */}
