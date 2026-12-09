@@ -6,6 +6,7 @@ import { useProductsContext } from "@/contexts/Products";
 import {
   CartKey,
   GetProductKeys,
+  IGetProduct,
   IPaymentCart,
 } from "@/interfaces/products";
 import { EmptyCartState } from "./EmptyCartState";
