@@ -1,14 +1,12 @@
 "use server";
 
 import Stripe from "stripe";
-import productsData from "../../products.json";
 import {
   CartKey,
   GetProductKeys,
   IPaymentCart,
-  ProductsResponse,
-  ProductsResponseKeys,
 } from "@/interfaces/products";
+import { getProductById, getProducts } from "@/lib/products";
 
 const getStripeClient = () => {
   const secretKey = process.env.STRIPE_SECRET_KEY;
@@ -24,10 +22,8 @@ const getStripeClient = () => {
   };
 };
 
-const getProductsCatalog = () => {
-  const data = productsData as ProductsResponse;
-  const products = data[ProductsResponseKeys.PRODUCTS] ?? [];
-
+const getProductsCatalog = async () => {
+  const products = await getProducts();
   const byId = new Map<number, (typeof products)[number]>();
   for (const product of products) {
     byId.set(product[GetProductKeys.ID], product);
@@ -41,8 +37,7 @@ const getProductsCatalog = () => {
  */
 export async function handleBuy(productId: number, quantity = 1) {
   const { stripe, appUrl } = getStripeClient();
-  const productsMap = getProductsCatalog();
-  const product = productsMap.get(productId);
+  const product = await getProductById(productId);
 
   if (!product) {
     throw new Error("Produto não encontrado.");
@@ -91,7 +86,7 @@ export async function handleBuy(productId: number, quantity = 1) {
  */
 export async function handleCartCheckout(cartItems: IPaymentCart[]) {
   const { stripe, appUrl } = getStripeClient();
-  const productsMap = getProductsCatalog();
+  const productsMap = await getProductsCatalog();
 
   const itemsToCharge = cartItems.filter(
     (item) => item[CartKey.IS_CONTABILIZE],

@@ -1,12 +1,7 @@
 import Link from "next/link";
-import productsData from "../../../products.json";
-import { ProductsResponse, ProductsResponseKeys } from "@/interfaces/products";
 import { CartContent } from "./CartContent";
 
 export default function CartPage() {
-  const data = productsData as ProductsResponse;
-  const products = data[ProductsResponseKeys.PRODUCTS] ?? [];
-
   return (
     <main className="min-h-screen bg-background px-4 py-8 text-foreground sm:px-6 md:py-14 selection:bg-primary selection:text-primary-foreground">
       <div className="mx-auto max-w-6xl">
@@ -22,7 +17,7 @@ export default function CartPage() {
           </Link>
         </nav>
 
-        <CartContent products={products} />
+        <CartContent />
       </div>
     </main>
   );

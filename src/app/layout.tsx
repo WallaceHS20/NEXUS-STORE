@@ -10,6 +10,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
 import { GlobalProvider } from "@/components/Providers/GlobalProviders";
+import { getProducts } from "@/lib/products";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -32,17 +33,19 @@ export const metadata: Metadata = {
   description: "Descubra uma nova experiência de compra.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const products = await getProducts();
+
   return (
     <html lang="pt-BR">
       <body
         className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} font-sans antialiased`}
       >
-        <GlobalProvider>
+        <GlobalProvider products={products}>
           <PageTransition>
             <Header />
 

@@ -1,12 +1,8 @@
 import { MpStyleHero } from "@/components/Home/MpStyleHero";
 import { MpStyleSections } from "@/components/Home/MpStyleSections";
-import productsData from "../../products.json";
-import {
-  GetProductKeys,
-  ProductsResponse,
-  ProductsResponseKeys,
-} from "@/interfaces/products";
+import { GetProductKeys } from "@/interfaces/products";
 import { Metadata } from "next";
+import { getProducts } from "@/lib/products";
 
 const OG_IMAGE_URL =
   "https://static.vecteezy.com/system/resources/thumbnails/072/217/362/small/minimalist-cardboard-box-on-white-fabric-with-sunlight-photo.jpeg";
@@ -50,9 +46,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Home() {
-  const data = productsData as ProductsResponse;
-  const products = data[ProductsResponseKeys.PRODUCTS] ?? [];
+export default async function Home() {
+  const products = await getProducts();
 
   const featuredProducts = [...products]
     .sort((a, b) => b[GetProductKeys.RATING] - a[GetProductKeys.RATING])

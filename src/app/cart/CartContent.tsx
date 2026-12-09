@@ -2,10 +2,10 @@
 
 import { useMemo, useState } from "react";
 import { useCartContext } from "@/contexts/Cart";
+import { useProductsContext } from "@/contexts/Products";
 import {
   CartKey,
   GetProductKeys,
-  IGetProduct,
   IPaymentCart,
 } from "@/interfaces/products";
 import { EmptyCartState } from "./EmptyCartState";
@@ -13,12 +13,9 @@ import { CartItemRow } from "./CartItemRow";
 import { CartSummaryAside } from "./CartSummaryAside";
 import { formatCurrency } from "@/utils";
 
-interface CartContentProps {
-  products: IGetProduct[];
-}
-
-export function CartContent({ products }: CartContentProps) {
+export function CartContent() {
   const { cart, removeItemsCarts, clearCart } = useCartContext();
+  const products = useProductsContext();
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const [checkoutMessage, setCheckoutMessage] = useState("");
 

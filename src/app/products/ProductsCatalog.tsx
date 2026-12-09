@@ -1,16 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { GetProductKeys, IGetProduct } from "@/interfaces/products";
+import { GetProductKeys } from "@/interfaces/products";
 import ProductCard from "@/components/Cards/ProductCard";
-
-interface ProductsCatalogProps {
-  products: IGetProduct[];
-}
+import { useProductsContext } from "@/contexts/Products";
 
 const ALL_CATEGORIES = "all";
 
-export default function ProductsCatalog({ products }: ProductsCatalogProps) {
+export default function ProductsCatalog() {
+  const products = useProductsContext();
   const [selectedCategory, setSelectedCategory] =
     useState<string>(ALL_CATEGORIES);
 

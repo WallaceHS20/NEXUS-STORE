@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { ProductsResponse, ProductsResponseKeys } from "@/interfaces/products";
-import productsData from "../../../products.json";
 import ProductsCatalog from "./ProductsCatalog";
 
 const OG_IMAGE_URL =
@@ -39,9 +37,6 @@ export const metadata: Metadata = {
 };
 
 export default function ProductsPage() {
-  const data = productsData as ProductsResponse;
-  const products = data[ProductsResponseKeys.PRODUCTS] ?? [];
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -58,7 +53,7 @@ export default function ProductsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="mx-auto max-w-7xl">
-        <ProductsCatalog products={products} />
+        <ProductsCatalog />
       </div>
     </main>
   );

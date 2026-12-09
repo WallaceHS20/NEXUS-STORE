@@ -1,13 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import productsData from "../../../../products.json";
-
-import {
-  GetProductKeys,
-  ProductsResponse,
-  ProductsResponseKeys,
-} from "@/interfaces/products";
+import { GetProductKeys } from "@/interfaces/products";
+import { getProductById } from "@/lib/products";
 import { ProductGallery } from "./ProductGallery";
 import { ProductSpecsGrid } from "./ProductSpecsGrid";
 import { ProductPurchaseCard } from "./ProductPurchaseCard";
@@ -27,12 +22,7 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
     notFound();
   }
 
-  const data = productsData as ProductsResponse;
-  const products = data[ProductsResponseKeys.PRODUCTS];
-
-  const product = products.find(
-    (item) => item[GetProductKeys.ID] === productId,
-  );
+  const product = await getProductById(productId);
 
   if (!product) {
     notFound();
