@@ -38,5 +38,4 @@ E-commerce minimalista desenvolvido com **Next.js (App Router)**, **React**, **T
 │   ├── components/         # Componentes reutilizáveis (Header, Hero, Vitrine, UI)
 │   ├── interfaces/         # Tipagens e contratos TypeScript
 │   └── actions/            # Server Actions (integração com API do Stripe)
-├── products.json           # Base de produtos da loja
 └── package.json
